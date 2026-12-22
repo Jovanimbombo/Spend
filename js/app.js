@@ -15,7 +15,6 @@
   let formCat = 'food';
   let draftPhoto = '';
   let confirmAction = null;
-  let installEvent = null;
 
   const t = (key, vars) => {
     let s = I18N.dict[lang][key] || I18N.dict.fr[key] || key;
@@ -271,7 +270,6 @@
     $('#rate').value = String(data.settings.rate);
     fill($('#startDay'), Array.from({ length: 28 }, (_, i) => [String(i + 1), String(i + 1)]),
       String(data.settings.startDay));
-    $('#install').hidden = !installEvent;
   }
 
   function render() {
@@ -595,19 +593,6 @@
   const fallback = () => { if (!logo.src.endsWith('.svg')) logo.src = 'assets/logo.svg'; };
   logo.addEventListener('error', fallback);
   if (logo.complete && !logo.naturalWidth) fallback();
-
-  addEventListener('beforeinstallprompt', ev => {
-    ev.preventDefault();
-    installEvent = ev;
-    if (view === 'profile') renderSettings();
-  });
-  $('#install').addEventListener('click', async () => {
-    if (!installEvent) return;
-    installEvent.prompt();
-    await installEvent.userChoice;
-    installEvent = null;
-    renderSettings();
-  });
 
   // Une autre fenêtre de Spend a modifié les données.
   addEventListener('storage', ev => {

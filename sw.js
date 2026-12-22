@@ -1,8 +1,8 @@
 // Augmentez VERSION à chaque mise en ligne pour que les téléphones reçoivent la mise à jour.
-const VERSION = 'spend-v1.0.1';
+const VERSION = 'spend-v1.2.0';
 const FILES = [
   './', './index.html', './manifest.json', './css/styles.css',
-  './js/theme.js', './js/i18n.js', './js/storage.js', './js/charts.js', './js/vendor/chart.umd.min.js', './js/app.js',
+  './js/theme.js', './js/i18n.js', './js/i18n-install.js', './js/storage.js', './js/charts.js', './js/vendor/chart.umd.min.js', './js/app.js',
   './assets/logo.png', './assets/logo.svg',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png',
   './assets/icons/maskable-512.png', './assets/icons/apple-touch-icon.png'
