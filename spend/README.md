@@ -7,9 +7,8 @@ Développé par Jovani Mbombo
 Ouvrez http://localhost:8000 (ne pas ouvrir index.html en double-cliquant : la PWA a besoin d'un serveur).
 
 ## Mettre votre logo
-1. Remplacez www/assets/logo.png (image carrée, 512 x 512 ou plus).
-2. Lancez : pip install pillow && python tools/generer-icones.py
-3. Changez VERSION dans www/sw.js.
+1. Lancez : pip install pillow && python tools/generer-icones.py
+2. Changez VERSION dans www/sw.js.
 
 ## Mise en ligne gratuite (GitHub Pages)
 1. Créez un dépôt GitHub public et envoyez-y tout le dossier spend (branche main), y compris .github.
