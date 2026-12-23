@@ -89,9 +89,9 @@
     aboutPrivacy: ['Confidentialité : vos données restent 100 % locales sur votre téléphone. Aucun compte, aucun serveur.','Privacy: your data stays 100% on your phone. No account, no server.','Sekele : makambo na yo etikalaka 100 % na telefone na yo. Compte te, serveur te.','Faragha: data yako inabaki 100 % kwenye simu yako. Hakuna akaunti wala seva.','Kinsweki : mambu na nge ke bikala 100 % na telefone na nge. Kele ve ti compte to serveur.','Musokoko : malu ebe adi ashala 100 % mu telefone webe. Kakuena compte anyi serveur.'],
     transport: ['Transport','Transport','Transport','Usafiri','Transport','Transport'],
     food: ['Nourriture','Food','Bilei','Chakula','Madia','Biakudia'],
-    data: ['Data/Appels','Data/Calls','Data/Ba appels','Data/Simu','Data/Ba appel','Data/Ba appel'],
-    rent: ['Loyer/Kot','Rent','Ndako/Kot','Kodi/Kot','Nzo/Kot','Nzubu/Kot'],
-    study: ['Études/Syllabi','Studies/Books','Kelasi/Syllabus','Masomo/Vitabu','Lukolo/Syllabus','Kalasa/Syllabus'],
+    data: ['Méga/Uninités','Data/Calls','Méga/Uninités','Méga/Uninité','Méga/Uninité','Méga/Uninité'],
+    rent: ['Loyer','Rent','Ndako','Kodi','Nzo','Nzubu'],
+    study: ['Études/Syllabus','Studies/Books','Kelasi/Syllabus','Masomo/Vitabu','Lukolo/Syllabus','Kalasa/Syllabus'],
     health: ['Santé','Health','Santé','Afya','Mavimpi','Makanda'],
     other: ['Autres','Other','Mosusu','Mengine','Ya nkaka','Bikuabu'],
     weekdays: [
