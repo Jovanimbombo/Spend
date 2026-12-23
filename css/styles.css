@@ -1,5 +1,5 @@
-:root{--bg:#F8F9FA;--card:#FFFFFF;--text:#14181F;--muted:#555E6C;--line:#DDE1E7;--accent:#1457C8;--on-accent:#FFFFFF;--gold:#B8860B;--ok:#1B7F4B;--warn:#C65D00;--bad:#C0262D}
-[data-theme="dark"]{--bg:#0F1217;--card:#181D25;--text:#F1F3F6;--muted:#A8B1BF;--line:#2C333F;--accent:#6EA8FF;--on-accent:#0B1220;--gold:#E0B64A;--ok:#4CC488;--warn:#FF9F45;--bad:#FF6B70}
+:root{--soft:#E3EDFB;--ring:#A9B4C4;--bg:#F8F9FA;--card:#FFFFFF;--text:#14181F;--muted:#555E6C;--line:#DDE1E7;--accent:#1457C8;--on-accent:#FFFFFF;--gold:#B8860B;--ok:#1B7F4B;--warn:#C65D00;--bad:#C0262D}
+[data-theme="dark"]{--soft:#1F2E47;--ring:#566176;--bg:#0F1217;--card:#181D25;--text:#F1F3F6;--muted:#A8B1BF;--line:#2C333F;--accent:#6EA8FF;--on-accent:#0B1220;--gold:#E0B64A;--ok:#4CC488;--warn:#FF9F45;--bad:#FF6B70}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -30,10 +30,11 @@ h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
 .composer{flex:1;min-width:0;min-height:48px;text-align:left;border:1px solid var(--line);border-radius:28px;background:var(--bg);padding:6px 18px}
 .composer strong,.composer small{display:block}
 #cycleLabel{margin:8px 4px 0}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:none}
-.avatar.mini{width:26px;height:26px;font-size:11px;border:1px solid var(--line)}
-.tabs [aria-current="page"] .avatar.mini{border:2px solid var(--accent)}
-.avatar.large{width:96px;height:96px;font-size:30px;margin:8px auto}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--accent);border:2px solid var(--ring);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.avatar svg{width:56%;height:56%;fill:currentColor}
+.avatar.mini{width:32px;height:32px}
+.tabs [aria-current="page"] .avatar.mini{border-color:var(--accent)}
+.avatar.large{width:96px;height:96px;margin:8px auto}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}

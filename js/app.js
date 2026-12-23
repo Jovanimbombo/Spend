@@ -128,8 +128,15 @@
     if (photo) {
       const img = h('img'); img.src = photo; img.alt = ''; node.appendChild(img);
     } else {
-      const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => Array.from(w)[0]).join('');
-      node.textContent = initials.toUpperCase() || '☺';
+      // Silhouette neutre quand il n'y a pas de photo.
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z');
+      svg.appendChild(path);
+      node.appendChild(svg);
     }
   }
 
