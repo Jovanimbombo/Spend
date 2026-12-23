@@ -9,6 +9,13 @@
       'Kwenye Chrome, gusa menyu ⋮ kisha “Sakinisha programu” au “Ongeza kwenye skrini ya kwanza”.',
       'Na Chrome, fina menu ⋮ na nima « Installer l’application » to « Ajouter à l’écran d’accueil ».',
       'Mu Chrome, kuata menu ⋮ pashishe « Installer l’application » anyi « Ajouter à l’écran d’accueil ».'],
+    installInApp: [
+      'Ouvrez d’abord ce lien dans Chrome (Android) ou Safari (iPhone), avec le menu en haut, puis touchez « Installer ».',
+      'First open this link in Chrome (Android) or Safari (iPhone) from the top menu, then tap “Install”.',
+      'Fungola liboso lien oyo na Chrome (Android) to Safari (iPhone) na menu ya likolo, na nsima fina « Installer ».',
+      'Kwanza fungua kiungo hiki kwenye Chrome (Android) au Safari (iPhone) kupitia menyu ya juu, kisha sakinisha.',
+      'Zibula ntete lien yai na Chrome (Android) to Safari (iPhone) na menu ya zulu, na nima fina « Installer ».',
+      'Unzulula diambedi lien eu mu Chrome (Android) anyi Safari (iPhone) ne menu wa kulu, pashishe kuata « Installer ».'],
     installIos: [
       'Dans Safari, touchez le bouton Partager puis « Sur l’écran d’accueil » et « Ajouter ».',
       'In Safari, tap the Share button, then “Add to Home Screen” and “Add”.',

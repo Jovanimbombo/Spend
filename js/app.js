@@ -273,6 +273,7 @@
   }
 
   function render() {
+    avatar($('#avatarTab'), data.profile.name, data.profile.photo);
     $$('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
     $$('.tabs button').forEach(x => {
       if (x.dataset.go === view) x.setAttribute('aria-current', 'page');
@@ -593,6 +594,29 @@
   const fallback = () => { if (!logo.src.endsWith('.svg')) logo.src = 'assets/logo.svg'; };
   logo.addEventListener('error', fallback);
   if (logo.complete && !logo.naturalWidth) fallback();
+
+  /* ---------- Installation ---------- */
+  let installEvent = null;
+  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEvent = ev; });
+  addEventListener('appinstalled', () => { installEvent = null; $('#install').hidden = true; });
+  $('#install').hidden = installed();
+  $('#install').addEventListener('click', async () => {
+    if (installEvent) {
+      const prompt = installEvent;
+      installEvent = null; // une invitation ne sert qu'une fois
+      prompt.prompt();
+      await prompt.userChoice;
+      return;
+    }
+    const ua = navigator.userAgent;
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    // Le navigateur intégré de Facebook ou Instagram ne sait pas installer.
+    const inApp = /FBAN|FBAV|Instagram/.test(ua);
+    $('#installText').textContent = t(inApp ? 'installInApp' : ios ? 'installIos' : 'installAndroid');
+    openModal('installHelp');
+  });
+  $('#composer').addEventListener('click', () => openExpense(null));
 
   // Une autre fenêtre de Spend a modifié les données.
   addEventListener('storage', ev => {

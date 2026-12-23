@@ -13,8 +13,10 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
 .brand img{width:40px;height:40px;object-fit:contain;flex:none}
 .tools{display:flex;gap:4px}
-.tools select,.icon{height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.tools select{width:64px;padding:0 4px}
+.icon{height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.langbtn{position:relative;display:flex;align-items:center;justify-content:center}
+.langbtn select{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.langbtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .icon{font-weight:700}
 h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
 .view>h1{margin:16px 0 12px}
@@ -23,9 +25,14 @@ h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
 .muted,.label,.alt,small{color:var(--muted);font-size:14px}
 .label{margin-top:12px}
 .big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
-.greet{display:flex;align-items:center;gap:12px;margin-top:14px;background:none;border:0;text-align:left;min-height:52px}
-.greet small{display:block}
+.greet{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.photo{border:0;background:none;border-radius:50%;flex:none;display:flex}
+.composer{flex:1;min-width:0;min-height:48px;text-align:left;border:1px solid var(--line);border-radius:28px;background:var(--bg);padding:6px 18px}
+.composer strong,.composer small{display:block}
+#cycleLabel{margin:8px 4px 0}
 .avatar{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:none}
+.avatar.mini{width:26px;height:26px;font-size:11px;border:1px solid var(--line)}
+.tabs [aria-current="page"] .avatar.mini{border:2px solid var(--accent)}
 .avatar.large{width:96px;height:96px;font-size:30px;margin:8px auto}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
@@ -72,7 +79,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 .fab{position:fixed;z-index:7;right:calc(16px + env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);background:var(--accent);color:var(--on-accent);font-size:34px;line-height:1}
 dialog{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog ol{padding-left:20px}#about h2{margin:14px 0 0}#about h2:first-child{margin:0 0 10px}dialog li{margin-bottom:12px}dialog p{margin-top:6px}
+dialog ol{padding-left:20px}dialog li{margin-bottom:12px}dialog p{margin-top:6px}
 .error{color:var(--bad);font-weight:600}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(156px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;opacity:0;pointer-events:none;z-index:9}
 #toast.show{opacity:1}

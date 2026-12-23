@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'self'">
-  <title>Spend – Suivi des dépenses en CDF et USD</title>
+  <title>Spend</title>
   <meta name="description" content="Spend : suivi des dépenses en CDF et USD, 100 % local et hors ligne.">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
@@ -24,10 +24,13 @@
         <span>Spend</span>
       </div>
       <div class="tools">
-        <select id="lang" data-i18n-aria="language">
-          <option value="fr">FR</option><option value="en">EN</option><option value="ln">LN</option>
-          <option value="sw">SW</option><option value="kg">KG</option><option value="lua">LUA</option>
-        </select>
+        <span class="icon langbtn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          <select id="lang" data-i18n-aria="language">
+            <option value="fr">Français</option><option value="en">English</option><option value="ln">Lingála</option>
+            <option value="sw">Kiswahili</option><option value="kg">Kikongo</option><option value="lua">Tshiluba</option>
+          </select>
+        </span>
         <button class="icon" id="theme" type="button" data-i18n-aria="theme"></button>
         <button class="icon" type="button" data-open="help" data-i18n-aria="help">?</button>
         <button class="icon" type="button" data-open="about" data-i18n-aria="about">i</button>
@@ -38,10 +41,11 @@
   <main class="wrap">
     <!-- Tableau de bord -->
     <section class="view" data-view="home">
-      <button class="greet" type="button" data-go="profile">
-        <span class="avatar" id="avatarHome"></span>
-        <span><strong id="hello"></strong><small id="cycleLabel"></small></span>
-      </button>
+      <div class="greet">
+        <button class="photo" type="button" data-go="profile" data-i18n-aria="profile"><span class="avatar" id="avatarHome"></span></button>
+        <button class="composer" type="button" id="composer"><strong id="hello"></strong><small data-i18n="addExpense"></small></button>
+      </div>
+      <p class="muted" id="cycleLabel"></p>
 
       <div class="card" id="summary">
         <div class="row">
@@ -133,7 +137,7 @@
     <button type="button" data-go="home"><b>⌂</b><span data-i18n="navHome"></span></button>
     <button type="button" data-go="history"><b>☰</b><span data-i18n="history"></span></button>
     <button type="button" data-go="report"><b>▤</b><span data-i18n="report"></span></button>
-    <button type="button" data-go="profile"><b>☺</b><span data-i18n="profile"></span></button>
+    <button type="button" data-go="profile"><b><span class="avatar mini" id="avatarTab"></span></b><span data-i18n="profile"></span></button>
   </nav>
 
   <dialog id="expense">
@@ -197,11 +201,13 @@
     <p data-i18n="aboutPrivacy"></p>
     <p>Spend v1.0</p>
     <p><strong>Développé par Jovani Mbombo</strong></p>
+    <button class="btn primary block" type="button" id="install" data-i18n="install"></button>
+    <button class="btn primary block" type="button" data-close data-i18n="close"></button>
+  </dialog>
+
+  <dialog id="installHelp">
     <h2 data-i18n="install"></h2>
-    <p><strong>Android</strong></p>
-    <p data-i18n="installAndroid"></p>
-    <p><strong>iPhone</strong></p>
-    <p data-i18n="installIos"></p>
+    <p id="installText"></p>
     <button class="btn primary block" type="button" data-close data-i18n="close"></button>
   </dialog>
 
